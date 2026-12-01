@@ -1,14 +1,11 @@
-纳管管一个云上已有资源前，要先认领(import)。华为云这个IAM白名单资源不支持认领。
-方案一：照现有配置抄一份进iac，再“create”一次
-做法：脚本把云上现有白名单完整抄成配置，执行一次apply。这个资源”create”的动作本身就是整份覆盖，抄得和云端一样，就等于原地认领。副作用：
-1.plan 里显示“create”，但实际不是在新建而是覆盖。
-2. 抄漏任何一条（尤其是IP段、备注），云端那条就会被删掉。
-3.从抄完到执行之间，别人手工加的IP会被覆盖。
-4.执行机器自己的出口IP必须在清单里，否则执行完把自己拦在门外。
-方案二：直接改Terraform的state文件
-做法：手动把这条资源写进Terraform的state文件，让它以为已经在管了，下次计划就不会再“create”。副作用：
-1.账本格式是内部格式，字段写错就出现假差异或直接报错。
-2.类型填错会触发“先delete再create”，而这个资源的“delete”是把白名单改成允许所有IP，存在短暂ip全开的风险。
-3.可能覆盖远端state，推错账号或路径会很麻烦。
-4.不会自动留下“已执行“标记，后续流水线可能对不上。
-5.纯手动操作，不会的人很难复现。
+"Version": "1.1",
+"Statement": [
+"Effect": "Allow",
+"Action": [
+"iam:securitypolicies:getApiAclPolicy",
+"iam:securitypolicies:getConsoleAclPolicy",
+"iam:securitypolicies:getLoginPolicy",
+"iam:securitypolicies:getPasswordPolicy",
+"iam:securitypolicies:getProtectPolicy",
+"iam:securitypolicies:updateApiAclPolicy",
+"iam:securitypolicies:updateConsoleAclPolicy"
