@@ -9,3 +9,6 @@
 "iam:securitypolicies:getProtectPolicy",
 "iam:securitypolicies:updateApiAclPolicy",
 "iam:securitypolicies:updateConsoleAclPolicy"
+
+
+https://packages.test.osinfra.cn/api
